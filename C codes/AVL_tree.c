@@ -40,7 +40,7 @@ int max(int x, int y){
 
 struct node *rrotate(struct node *node){
     struct node *temp1 = node->left;
-    struct node *temp2 = node->right;
+    struct node *temp2 = temp1->right;
   
     // Perform rotation
     temp1->right = node;
@@ -110,6 +110,14 @@ void preorder(struct node* node){
         preorder(node->left);
         preorder(node->right);
     }
+}
+
+// Add memory cleanup.
+void freeTree(struct node*node) {
+  if (node == NULL) return;
+  freeTree(node->left);
+  freeTree(node->right);
+  free(node);
 }
 
 int main(){
